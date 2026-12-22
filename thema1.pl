@@ -44,5 +44,4 @@ conj([],F,neg(F)).
 conj([G|Gs],F,and(G,Rest)) :-
     conj(Gs,F,Rest).
 
-
-% entails(KB,F).
+entails(KB,F) :- \+ countermodel(KB,F,_).
