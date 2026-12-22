@@ -2,7 +2,7 @@ assign([], []).
 assign([P|Ps], [P|A]) :- assign(Ps, A).
 assign([_|Ps], A) :- assign(Ps, A).
 
-% α'
+% --- Α' ---
 
 vars(F, [F]) :- atom(F).
 vars(neg(F), Vs) :- vars(F, Vs).
@@ -11,8 +11,7 @@ vars(or(F,G), Vs) :- vars(F,V1), vars(G,V2), union(V1,V2,Vs).
 vars(imp(F,G), Vs) :- vars(F,V1), vars(G,V2), union(V1,V2,Vs).
 vars(iff(F,G), Vs) :- vars(F,V1), vars(G,V2), union(V1,V2,Vs).
 
-
-% β'
+% --- Β' ---
 
 eval(F,A,1) :- atom(F), member(F,A).
 eval(F,A,0) :- atom(F), \+ member(F,A).
@@ -32,8 +31,7 @@ and3(1,1,1).
 neg2(0,1).
 neg2(1,0).
 
-
-% γ'
+% --- Γ' ---
 
 model(F,A) :- vars(F, Vs), assign(Vs,A), eval(F,A,1).
 
@@ -44,4 +42,4 @@ conj([],F,neg(F)).
 conj([G|Gs],F,and(G,Rest)) :-
     conj(Gs,F,Rest).
 
-entails(KB,F) :- \+ countermodel(KB,F,_).
+entails(KB,F) :- \+ countermodel(KB,F,_). % το KB συνεπαγεται τον F οταν δεν υπαρχει αντιπαραδειγμα
